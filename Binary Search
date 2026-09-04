@@ -1,0 +1,57 @@
+#include<stdio.h>
+int main(int argc, char *argv[])
+{
+	int i,j,k,temp,r,srch;
+	int a[10];
+	for(i=0;i<10;i++)                //input
+	{
+	    printf("Enter value a[%d]=",i);
+	    scanf("%d",&a[i]);
+	}
+	for(j=0;j<10-1;j++)        //ascending order
+	{
+	    for(k=0;k<10-1-j;k++)
+	    {
+	        if(a[k]>a[k+1])
+	        {
+	            temp=a[k];
+	            a[k]=a[k+1];
+	            a[k+1]=temp;
+	        }
+	    }
+	}                    
+    	printf("\nIN ASCENDING ORDER\n\n");
+	for(r=0;r<10;r++)
+	{
+	    printf("a[%d]=%d\n",r,a[r]);
+	}
+    	printf("Enter value for search :");
+    	scanf("%d",&srch);
+	
+	int mid,start=0,end=9,z=0,count=0;
+	
+	while(start<=end)
+	{
+	    count++;
+	    mid=(start+end)/2;
+	    if(srch>a[mid])
+	    {
+	        start=mid+1;
+	    }
+	    else if(srch<a[mid])
+	    {
+	        end=mid-1;
+	    }
+	    else if(srch==a[mid])
+	    {
+	        printf("%d found at a[%d]\n",srch,mid);
+	        z=1;
+	        break;
+	    }
+	}
+ 	if(z==0)
+	{
+	        printf("not found");
+	}
+	return 0;
+}
